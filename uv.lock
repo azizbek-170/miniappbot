@@ -1,0 +1,35 @@
+version = 1
+revision = 5
+requires-python = ">=3.14"
+
+[[package]]
+name = "miniappbot"
+version = "0.1.0"
+source = { virtual = "." }
+dependencies = [
+    { name = "scripts" },
+]
+
+[package.metadata]
+requires-dist = [{ name = "scripts", specifier = ">=3.0" }]
+
+[[package]]
+name = "scripts"
+version = "3.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "stua" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/41/36/bb5b0b1ec225e87d800986e6524395eb302c15c0f9991cab4d17bae7b5a0/scripts-3.0.tar.gz", hash = "sha256:dbdba267cf9e4b336d3cac2eb862244abb2166c01cc95db704bd26e2ce8a75d3", size = 10014, upload-time = "2023-12-06T17:58:28.353Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/41/49/1825670202a0619ac42c61147c0e5361afb84b866c279144dbad5f4a8267/scripts-3.0-py3-none-any.whl", hash = "sha256:ca16a259c79c6bfc9a0431dfdffa6c4001262db2011700ebecf10254e43c6ab7", size = 18965, upload-time = "2023-12-06T17:58:26.167Z" },
+]
+
+[[package]]
+name = "stua"
+version = "0.3"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/1f/8b/0e841aa2d0594d6c25d1940f37e609102f04e34cc53f42dd4b28fc99a159/stua-0.3.tar.gz", hash = "sha256:9cfa1d9aacb5799d28cef0b72bcc3dff22a93161126cf613637a269c33dc796a", size = 5496, upload-time = "2023-12-06T17:46:44.475Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/d4/b9/0a8e7e66bf02ec3c7f4f5be0765cba0dec6f6acd074c956eb2b49bf33f39/stua-0.3-py3-none-any.whl", hash = "sha256:a37ad62d45543744d69266c68030d55e05d97a35c7d707ffe11df676d315f227", size = 8350, upload-time = "2023-12-06T17:46:42.537Z" },
+]

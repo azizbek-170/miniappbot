@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sotuvk</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Sotuvk">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0b;--card:#151517;--line:#26262a;--tx:#f5f5f4;--mu:#8c8c93;--ac:#d1fe17;--ink:#0a0a0b;--red:#ff5a5f}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:500 15px/1.35 "Space Grotesk",system-ui,-apple-system,Segoe UI,sans-serif;padding-bottom:84px}
+header{position:sticky;top:0;z-index:5;background:rgba(10,10,11,.92);backdrop-filter:blur(10px);padding:10px 14px;display:flex;gap:10px;align-items:center}
+header img{width:34px;height:34px;border-radius:10px}
+header input{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 14px;color:var(--tx);font:inherit;outline:none}
+main{padding:4px 14px}
+h2{font-size:22px;letter-spacing:-.02em;margin:18px 0 10px}
+.banner{border-radius:22px;padding:22px;background:linear-gradient(135deg,var(--ac),#8be000);color:var(--ink);margin:6px 0}
+.banner b{display:block;font-size:30px;line-height:1;letter-spacing:-.04em;text-transform:uppercase}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+.chip{flex:none;padding:9px 15px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--tx);font:inherit;cursor:pointer}
+.chip.on{background:var(--ac);color:var(--ink);border-color:var(--ac)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pc{background:var(--card);border-radius:18px;overflow:hidden;border:1px solid var(--line);position:relative}
+.pc img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.pc .i{padding:10px 12px 12px}.pc .n{font-size:14px;height:38px;overflow:hidden}.pc .p{font-weight:700;font-size:16px;margin-top:4px}
+.plus{position:absolute;right:10px;bottom:10px;width:36px;height:36px;border-radius:12px;background:var(--ac);color:var(--ink);border:0;font-size:22px;font-weight:700}
+.low{position:absolute;left:8px;top:8px;background:var(--red);color:#fff;border-radius:8px;padding:2px 8px;font-size:12px}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:rgba(21,21,23,.96);border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:6}
+nav button{flex:1;background:0;border:0;color:var(--mu);font:inherit;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
+nav button span{font-size:20px}nav button.on{color:var(--ac)}
+.bdg{position:absolute;top:-4px;right:20%;background:var(--ac);color:var(--ink);border-radius:9px;padding:0 6px;font-size:11px;font-weight:700}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:20;display:flex;align-items:flex-end}
+.sheet>div{background:var(--bg);width:100%;max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:16px;border-top:1px solid var(--line)}
+.btn{width:100%;background:var(--ac);color:var(--ink);border:0;border-radius:16px;padding:15px;font:inherit;font-weight:700;font-size:16px;margin-top:12px;cursor:pointer}
+.btn:disabled{opacity:.5}.btn.g{background:var(--card);color:var(--tx);border:1px solid var(--line)}
+.row{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;margin:8px 0}
+.row img{width:60px;height:60px;border-radius:12px;object-fit:cover}.row .f{flex:1;min-width:0}
+.q{display:flex;align-items:center;gap:8px}.q button{width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--tx);font-size:18px}
+input.f,textarea.f{width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px;color:var(--tx);font:inherit;margin-top:8px;outline:none}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kpi div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px}
+.kpi small{color:var(--mu)}.kpi b{display:block;font-size:20px;margin-top:2px}.kpi .a b{color:var(--ac)}
+canvas{width:100%;height:180px;background:var(--card);border-radius:16px;border:1px solid var(--line)}
+.tag{font-size:12px;padding:2px 8px;border-radius:8px;background:var(--line)}.tag.t{background:#3a2d00;color:#ffcc33}.tag.r{background:#16300f;color:var(--ac)}
+.mu{color:var(--mu)}.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:var(--ac);color:var(--ink);padding:10px 18px;border-radius:14px;z-index:50;font-weight:700;text-align:center;max-width:90%}
+.pwa-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:10px 0}
+</style></head><body>
+<header><img src="/media/logo.png" alt=""><input id="q" placeholder="Sotuvk'dan qidirish…" autocomplete="off"></header>
+<div id="pwa-top" style="padding:0 14px"></div>
+<main id="v"></main>
+<nav id="nav"></nav><div id="ov"></div>
+<script>
+const tg=window.Telegram?.WebApp;
+if(tg?.initData){tg.ready();tg.expand();}
+
+const S={
+  me:null,cats:[],prods:[],cart:{lines:[],total:0,count:0},tab:'home',cat:'',q:'',orders:[],adm:null,aord:[],af:'',idem:null,lastN:null,
+  pwaToken:localStorage.getItem('sotuvk_pwa_token')||'',
+  deferredPrompt:null,swReg:null
+};
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>new Intl.NumberFormat('en-US').format(n).replace(/,/g,' ')+" so'm";
+const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+const isIos=()=>/iphone|ipad|ipod/i.test(window.navigator.userAgent);
+
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2600)}
+async function guard(f){try{return await f()}catch(e){toast(e.message)}}
+
+function getAuthHeader(){
+  if(tg?.initData) return 'tma '+tg.initData;
+  if(S.pwaToken) return 'Bearer '+S.pwaToken;
+  return '';
+}
+
+async function api(p,o={}){
+  if(!navigator.onLine) throw new Error("Internet aloqasi yo'q. Ma'lumot saqlanmadi.");
+  const headers={'Content-Type':'application/json'};
+  const auth=getAuthHeader();
+  if(auth) headers['Authorization']=auth;
+  let r;
+  try{
+    r=await fetch('/api'+p,{method:o.method||'GET',headers,body:o.body!==undefined?JSON.stringify(o.body):undefined,cache:'no-store'});
+  }catch{
+    throw new Error("Tarmoq xatosi. Ma'lumot saqlanmadi.");
+  }
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(typeof j.detail==='string'?j.detail:'Xatolik yuz berdi');
+  return j;
+}
+
+function renderPwaTop(){
+  const box=$('#pwa-top');
+  if(tg?.initData){box.innerHTML='';return}
+  const blocks=[];
+  if(!isStandalone()){
+    if(S.deferredPrompt){
+      blocks.push(`<div class="pwa-card" style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+        <div><b>Ilovani o'rnatish</b><div class="mu" style="font-size:13px">Tezkor kirish va bildirishnomalar uchun</div></div>
+        <button class="chip on" id="pwa-install-btn">O'rnatish</button>
+      </div>`);
+    }else if(isIos()){
+      blocks.push(`<div class="pwa-card"><div style="font-size:13px" class="mu">📲 <b>iPhone'ga o'rnatish:</b> Safari pastidagi <b>Share (Ulashish)</b> tugmasini bosib <b>"Add to Home Screen"</b> ni tanlang.</div></div>`);
+    }else{
+      blocks.push(`<div class="pwa-card"><div style="font-size:13px" class="mu">📲 <b>Ilovani o'rnatish:</b> Brauzer menyusidan (⋮) <b>"Install app"</b> yoki <b>"Add to Home screen"</b> ni bosing.</div></div>`);
+    }
+  }
+  if(S.me && 'Notification' in window && Notification.permission==='default'){
+    blocks.push(`<div class="pwa-card" style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <div><b>Bildirishnomalar</b><div class="mu" style="font-size:13px">Buyurtma holatini kuzatish uchun yoqing</div></div>
+      <button class="chip on" id="pwa-push-btn">Yoqish</button>
+    </div>`);
+  }
+  box.innerHTML=blocks.join('');
+}
+
+async function loadAll(){
+  const auth=getAuthHeader();
+  if(!auth){
+    Object.assign(S,{me:null,cats:[],prods:[],cart:{lines:[],total:0,count:0},orders:[]});
+    if(!tg?.initData) S.tab='prof';
+    return;
+  }
+  try{
+    const[m,c,k,o]=await Promise.all([api('/me'),api('/catalog'),api('/cart'),api('/orders')]);
+    Object.assign(S,{me:m,cats:c.kategoriyalar,prods:c.tovarlar,cart:k,orders:o});
+  }catch(e){
+    if(!tg?.initData){
+      S.pwaToken='';localStorage.removeItem('sotuvk_pwa_token');
+      Object.assign(S,{me:null,cats:[],prods:[],cart:{lines:[],total:0,count:0},orders:[],tab:'prof'});
+    }else throw e;
+  }
+}
+
+function nav(){
+  const t=[['home','🏠','Bosh'],['cat','🛍','Katalog'],['cart','🧺','Savat'],['ord','📦','Buyurtma']];
+  if(!tg?.initData) t.push(['prof','👤','Profil']);
+  if(S.me?.is_admin) t.push(['adm','📊','Admin']);
+  $('#nav').innerHTML=t.map(([k,i,l])=>`<button class="${S.tab===k?'on':''}" data-t="${k}"><span>${i}</span>${l}${k==='cart'&&S.cart.count?`<i class="bdg">${S.cart.count}</i>`:''}</button>`).join('');
+}
+
+function card(p){return `<div class="pc" data-p="${p.id}"><img loading="lazy" src="/media/${esc(p.rasm)}">${p.qoldiq<=5?`<i class="low">${p.qoldiq} ta qoldi</i>`:''}<div class="i"><div class="n">${esc(p.nom)}</div><div class="p">${fmt(p.narx)}</div></div><button class="plus" data-p="${p.id}">+</button></div>`}
+function filt(){return S.prods.filter(p=>(!S.cat||p.kategoriya===S.cat)&&(!S.q||p.nom.toLowerCase().includes(S.q.toLowerCase())))}
+function chips(){return `<div class="chips"><button class="chip ${!S.cat?'on':''}" data-c="">Hammasi</button>${S.cats.map(c=>`<button class="chip ${S.cat===c?'on':''}" data-c="${esc(c)}">${esc(c)}</button>`).join('')}</div>`}
+
+function render(){
+  renderPwaTop();
+  nav();
+  const v=$('#v');
+  if(!S.me && !tg?.initData && S.tab!=='prof'){
+    profView(v);
+    return;
+  }
+  if(S.tab==='home') v.innerHTML=`<div class="banner"><b>Premium<br>erkaklar<br>kiyimi</b><div style="margin-top:8px">Yangi kolleksiya · yetkazib berish</div></div>${chips()}<h2>Mashhur</h2><div class="grid">${filt().slice(0,S.cat||S.q?99:8).map(card).join('')}</div>`;
+  else if(S.tab==='cat') v.innerHTML=`${chips()}<div class="grid">${filt().map(card).join('')||'<p class="mu">Hech narsa topilmadi</p>'}</div>`;
+  else if(S.tab==='cart') cartView(v);
+  else if(S.tab==='ord') ordView(v);
+  else if(S.tab==='prof') profView(v);
+  else if(S.tab==='adm') admView(v);
+}
+
+function ordView(v){
+  if(!S.me){
+    v.innerHTML=`<h2>Buyurtmalarim</h2><div class="pwa-card"><p class="mu">Buyurtmalarni ko'rish va xarid qilish uchun avval hisobingizni tasdiqlang.</p><button class="btn" data-t="prof">Hisobni tasdiqlash</button></div>`;
+    return;
+  }
+  const urlOid=new URLSearchParams(location.search).get('order_id');
+  v.innerHTML=`<h2>Buyurtmalarim</h2>`+(S.orders.map(o=>`<div class="row" style="${urlOid===o.order_id?'border-color:var(--ac)':''}"><div class="f"><b>${esc(o.order_id)}</b> <span class="tag">${esc(o.holat)}</span><div class="mu">${esc(o.sana)}</div></div><b>${fmt(o.jami)}</b></div>`).join('')||'<p class="mu">Hali buyurtma yo\'q</p>');
+}
+
+function profView(v){
+  const perm=('Notification' in window)?Notification.permission:'unsupported';
+  let pushStatus='';
+  if(perm==='unsupported') pushStatus='Bu brauzerda Web Push qo&#39;llanmaydi.';
+  else if(perm==='denied') pushStatus='Bildirishnoma ruxsati rad etilgan. Brauzer sozlamalaridan ruxsat bering.';
+  else if(perm==='granted') pushStatus='Bildirishnomalar yoqilgan ✅';
+  else pushStatus='Bildirishnomalar hali yoqilmagan.';
+
+  if(!S.me){
+    v.innerHTML=`<h2>Hisobni ulash</h2>
+      <div class="pwa-card">
+        <p class="mu" style="margin-top:0">Telegram botga kirib <b>/code</b> buyrug'ini yuboring va olingan bir martalik kodni shu yerga kiriting:</p>
+        <input class="f" id="otp-inp" placeholder="Bir martalik kod (masalan: 482910)" inputmode="numeric" maxlength="10" autocomplete="one-time-code">
+        <button class="btn" id="otp-btn">Tasdiqlash</button>
+      </div>`;
+    return;
+  }
+  v.innerHTML=`<h2>Profil (${esc(S.me.ism)})</h2>
+    <div class="pwa-card">
+      <div><b>Web Push bildirishnomalari</b></div>
+      <p class="mu" style="font-size:13px">${pushStatus}</p>
+      <button class="btn" id="pwa-push-btn">Bildirishnomalarni yoqish</button>
+      <button class="btn g" id="pwa-test-btn">Sinov xabari yuborish</button>
+    </div>
+    <button class="btn g" id="pwa-logout-btn">Hisobdan chiqish</button>`;
+}
+
+function cartView(v){
+  if(!S.me){
+    v.innerHTML=`<h2>Savat</h2><div class="pwa-card"><p class="mu">Savatdan foydalanish uchun Telegram botdagi kod orqali hisobingizni tasdiqlang.</p><button class="btn" data-t="prof">Hisobni tasdiqlash</button></div>`;
+    return;
+  }
+  const c=S.cart;if(!c.lines.length){v.innerHTML='<h2>Savat</h2><p class="mu">Savat bo\'sh</p>';return}
+  v.innerHTML=`<h2>Savat</h2>${c.lines.map(l=>`<div class="row"><img src="/media/${esc(l.rasm)}"><div class="f"><div>${esc(l.nom)}</div><div class="mu">${esc(l.razmer)} · ${fmt(l.narx)}</div></div><div class="q"><button data-q="${l.product_id}|${esc(l.razmer)}|${l.miqdor-1}">−</button><b>${l.miqdor}</b><button data-q="${l.product_id}|${esc(l.razmer)}|${l.miqdor+1}">+</button></div></div>`).join('')}<h2>Jami: ${fmt(c.total)}</h2><button class="btn" id="go">Rasmiylashtirish</button>`;
+}
+
+function sheet(h){$('#ov').innerHTML=`<div class="sheet" id="sh"><div>${h}</div></div>`}
+const close=()=>$('#ov').innerHTML='';
+
+function prodSheet(id,size){const p=S.prods.find(x=>x.id==id);size=size||p.razmerlar[0];
+ sheet(`<img src="/media/${esc(p.rasm)}" style="width:100%;border-radius:18px"><h2>${esc(p.nom)}</h2><div class="mu">${esc(p.tavsif)}</div><h2>${fmt(p.narx)}</h2><div class="mu">Qoldiq: ${p.qoldiq} dona</div><div class="chips" style="margin-top:8px">${p.razmerlar.map(s=>`<button class="chip ${s===size?'on':''}" data-sz="${esc(s)}" data-p="${p.id}">${esc(s)}</button>`).join('')}</div><button class="btn" data-add="${p.id}|${esc(size)}">Savatga qo'shish</button><button class="btn g" id="x">Yopish</button>`)}
+
+async function setCart(pid,size,q){
+  if(!S.me){S.tab='prof';render();throw new Error("Avval hisobingizni tasdiqlang")}
+  S.cart=await api('/cart',{method:'PUT',body:{product_id:+pid,razmer:size,miqdor:Math.max(0,q)}});
+}
+
+function checkout(){if(!S.idem)S.idem=crypto.randomUUID();
+ sheet(`<h2>Yetkazish ma'lumoti</h2><input class="f" id="fn" placeholder="Ism" value="${esc(S.me.ism)}"><input class="f" id="fp" placeholder="Telefon +998…" inputmode="tel"><input class="f" id="fa" placeholder="Manzil (shahar, ko'cha, uy)"><textarea class="f" id="fi" placeholder="Izoh (ixtiyoriy)"></textarea><div class="mu" style="margin-top:8px">Jami: <b>${fmt(S.cart.total)}</b> · to'lov yetkazilganda</div><button class="btn" id="ok">Buyurtmani tasdiqlash</button><button class="btn g" id="x">Bekor</button>`)}
+
+async function submit(btn){btn.disabled=true;
+ try{const r=await api('/checkout',{method:'POST',body:{idem_key:S.idem,ism:$('#fn').value,telefon:$('#fp').value,manzil:$('#fa').value,izoh:$('#fi').value}});
+  S.idem=null;await loadAll();tg?.HapticFeedback?.notificationOccurred('success');
+  sheet(`<h2>✅ Qabul qilindi</h2><p>Buyurtma raqami: <b>${esc(r.order.order_id)}</b><br>Jami: ${fmt(r.order.jami)}</p><button class="btn" id="x">Yaxshi</button>`);S.tab='ord';render()}
+ catch(e){toast(e.message);btn.disabled=false}}
+
+function urlB64ToUint8(b64){
+  const pad='='.repeat((4-b64.length%4)%4);
+  const raw=atob((b64+pad).replace(/-/g,'+').replace(/_/g,'/'));
+  return Uint8Array.from([...raw].map(c=>c.charCodeAt(0)));
+}
+
+async function enableWebPush(){
+  if(!('Notification' in window)||!('serviceWorker' in navigator)||!('PushManager' in window)){
+    throw new Error("Bu brauzerda Web Push qo'llanmaydi.");
+  }
+  if(!S.me){
+    S.tab='prof';render();
+    throw new Error("Avval hisobingizni tasdiqlang.");
+  }
+  const perm=await Notification.requestPermission();
+  if(perm==='denied') throw new Error("Bildirishnoma ruxsati rad etildi. Brauzer sozlamalaridan yoqing.");
+  if(perm!=='granted') throw new Error("Bildirishnoma ruxsati berilmadi.");
+  const reg=S.swReg||(await navigator.serviceWorker.ready);
+  const {public_key}=await api('/push/vapid-public-key');
+  const existing=await reg.pushManager.getSubscription();
+  const sub=existing||(await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlB64ToUint8(public_key)}));
+  await api('/push/subscribe',{method:'POST',body:sub.toJSON()});
+  toast("Bildirishnomalar yoqildi ✅");
+  render();
+}
+
+/* ---------- admin ---------- */
+async function loadAdm(){const[a,o]=await Promise.all([api('/admin/analytics'),api('/admin/orders'+(S.af?'?holat='+S.af:''))]);
+ if(S.lastN!==null&&a.jami_buyurtma>S.lastN){toast('🆕 Yangi buyurtma!');tg?.HapticFeedback?.notificationOccurred('success')}
+ S.lastN=a.jami_buyurtma;S.adm=a;S.aord=o;if(S.tab==='adm')render()}
+function admView(v){const a=S.adm;if(!a){v.innerHTML='<p class="mu">Yuklanmoqda…</p>';guard(loadAdm);return}
+ v.innerHTML=`<h2>Analitika</h2><div class="kpi"><div class="a"><small>Haqiqiy savdo</small><b>${fmt(a.daromad)}</b></div><div><small>Buyurtmalar</small><b>${a.buyurtmalar}</b></div><div><small>O'rtacha chek</small><b>${fmt(a.ortacha_chek)}</b></div><div><small>Test savdo (hisobda emas)</small><b>${fmt(a.test_savdo)}</b></div></div>
+ <h2>Kunlik savdo</h2><canvas id="c1"></canvas><div class="mu">● haqiqiy &nbsp; ┅ test</div><h2>Kategoriyalar</h2><canvas id="c2" style="height:${40+a.kategoriya.length*30}px"></canvas>
+ <h2>Buyurtmalar</h2><div class="chips">${['','Yangi','Tasdiqlangan','Yetkazildi','Bekor'].map(s=>`<button class="chip ${S.af===s?'on':''}" data-af="${s}">${s||'Hammasi'}</button>`).join('')}</div>
+ ${S.aord.map(o=>`<div class="row" style="display:block"><div style="display:flex;justify-content:space-between"><b>${esc(o.order_id)}</b><b>${fmt(o.jami)}</b></div><div><span class="tag">${esc(o.holat)}</span> <span class="tag ${o.tur==='test'?'t':'r'}">${o.tur==='test'?'TEST':'REAL'}</span> <span class="mu">${esc(o.sana)} · ${esc(o.manba)}</span></div><div class="mu">${esc(o.ism)} · ${esc(o.telefon)} · ${esc(o.manzil)}</div><div>${o.lines.map(l=>`${esc(l.nom)} (${esc(l.razmer)})×${l.miqdor}`).join(', ')}</div>
+ <div class="chips" style="margin-top:6px">${['Tasdiqlangan','Yetkazildi','Bekor'].map(s=>`<button class="chip" data-st="${esc(o.order_id)}|${s}">${s}</button>`).join('')}<button class="chip" data-kd="${esc(o.order_id)}|${o.tur==='test'?'real':'test'}">→ ${o.tur==='test'?'REAL':'TEST'}</button></div></div>`).join('')||'<p class="mu">Buyurtma yo\'q</p>'}`;
+ drawLine($('#c1'),a.kunlik);drawBars($('#c2'),a.kategoriya)}
+function setup(c){const d=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;c.width=w*d;c.height=h*d;const x=c.getContext('2d');x.scale(d,d);x.font='11px system-ui';return[x,w,h]}
+function drawLine(c,d){const[x,w,h]=setup(c),mx=Math.max(1,...d.map(r=>Math.max(r.real,r.test))),P=28,L=(w-P*1.5)/(d.length-1);
+ x.strokeStyle='#26262a';x.fillStyle='#8c8c93';for(let i=0;i<=3;i++){const y=10+(h-34)*i/3;x.beginPath();x.moveTo(P,y);x.lineTo(w-8,y);x.stroke();x.fillText(Math.round(mx*(3-i)/3/1000)+'k',2,y+3)}
+ const ln=(k,col,dash)=>{x.beginPath();x.setLineDash(dash);x.strokeStyle=col;x.lineWidth=2.5;d.forEach((r,i)=>{const px=P+i*L,py=10+(h-34)*(1-r[k]/mx);i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke();x.setLineDash([])};
+ ln('test','#8c8c93',[4,4]);ln('real','#d1fe17',[]);x.fillStyle='#8c8c93';x.fillText(d[0].kun.slice(5),P,h-6);x.fillText(d[d.length-1].kun.slice(5),w-40,h-6)}
+function drawBars(c,d){const[x,w,h]=setup(c),mx=Math.max(1,...d.map(r=>r.summa));d.forEach((r,i)=>{const y=8+i*30,bw=(w-130)*r.summa/mx;x.fillStyle='#f5f5f4';x.fillText(r.nom,6,y+15);x.fillStyle='#d1fe17';x.fillRect(100,y+3,Math.max(2,bw),18);x.fillStyle='#8c8c93';x.fillText(Math.round(r.summa/1000)+'k',104+bw,y+16)})}
+
+/* ---------- hodisalar ---------- */
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();S.deferredPrompt=e;renderPwaTop()});
+window.addEventListener('appinstalled',()=>{S.deferredPrompt=null;renderPwaTop();toast("Ilova o'rnatildi! Bosh ekrandan oching.")});
+
+document.addEventListener('click',e=>guard(async()=>{const t=e.target.closest('button,.pc,.sheet');if(!t)return;const d=t.dataset;
+ if(t.id==='x'||(t.id==='sh'&&e.target===t))return close();
+ if(t.id==='pwa-install-btn'&&S.deferredPrompt){S.deferredPrompt.prompt();await S.deferredPrompt.userChoice;S.deferredPrompt=null;renderPwaTop();return}
+ if(t.id==='pwa-push-btn') return await enableWebPush();
+ if(t.id==='pwa-test-btn'){await api('/push/test',{method:'POST',body:{}});toast("Sinov push xabari yuborildi!");return}
+ if(t.id==='otp-btn'){
+   const code=($('#otp-inp')?.value||'').trim();
+   if(!code) throw new Error("Kodni kiriting");
+   const res=await api('/pwa/auth/verify',{method:'POST',body:{code}});
+   S.pwaToken=res.token;localStorage.setItem('sotuvk_pwa_token',res.token);
+   await loadAll();toast("Hisob tasdiqlandi ✅");S.tab='home';render();return;
+ }
+ if(t.id==='pwa-logout-btn'){S.pwaToken='';localStorage.removeItem('sotuvk_pwa_token');await loadAll();render();return}
+ if(d.t){S.tab=d.t;render();if(d.t==='adm')loadAdm()}
+ else if(d.c!==undefined){S.cat=d.c;render()}
+ else if(d.sz)prodSheet(d.p,d.sz);
+ else if(d.add){const[p,s]=d.add.split('|');const cur=S.cart.lines.filter(l=>l.product_id==p&&l.razmer==s).reduce((a,l)=>a+l.miqdor,0);await setCart(p,s,cur+1);close();toast('Savatga qo\'shildi ✅');render()}
+ else if(d.p&&t.classList.contains('plus')){e.stopPropagation();const p=S.prods.find(x=>x.id==d.p);if(p.razmerlar.length===1){await setCart(p.id,p.razmerlar[0],(S.cart.lines.find(l=>l.product_id==p.id)?.miqdor||0)+1);toast('Savatga qo\'shildi ✅');render()}else prodSheet(d.p)}
+ else if(t.classList.contains('pc'))prodSheet(d.p);
+ else if(d.q){const[p,s,q]=d.q.split('|');await setCart(p,s,+q);render()}
+ else if(t.id==='go')checkout();
+ else if(t.id==='ok')submit(t);
+ else if(d.af!==undefined){S.af=d.af;await loadAdm()}
+ else if(d.st){const[o,s]=d.st.split('|');await api(`/admin/orders/${o}/status`,{method:'POST',body:{holat:s}});await loadAdm()}
+ else if(d.kd){const[o,k]=d.kd.split('|');await api(`/admin/orders/${o}/kind`,{method:'POST',body:{tur:k}});await loadAdm()}}));
+
+$('#q').addEventListener('input',e=>{S.q=e.target.value;if(S.tab==='home'||S.tab==='cat')render();if(S.q&&S.tab==='home'){S.tab='cat';render()}});
+setInterval(()=>{if(S.me?.is_admin&&S.tab==='adm')guard(loadAdm)},8000);
+
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('/sw.js',{scope:'/'}).then(r=>{S.swReg=r}).catch(()=>{});
+}
+
+(async()=>{
+  const p=new URLSearchParams(location.search);
+  if(p.get('tab')==='orders') S.tab='ord';
+  if(p.get('tab')==='admin') S.tab='adm';
+  await guard(loadAll);
+  if(S.me?.is_admin) guard(loadAdm);
+  render();
+})();
+</script></body></html>
