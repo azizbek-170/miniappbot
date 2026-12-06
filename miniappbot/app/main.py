@@ -114,8 +114,8 @@ async def _store_error_handler(_, exc: Exception):
 
 
 @app.get("/health")
-def health():
-    return {"ok": True}
+async def health():
+    return {"status": "ok"}
 
 
 @app.get("/")
